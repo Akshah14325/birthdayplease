@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; scroll-behavior: smooth; }
+    body { font-family:'Roboto', sans-serif; background: linear-gradient(135deg,#2b003b,#5a006d,#ff007f); color:#fff; overflow-x:hidden; }
+
+    section { height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; position:relative; }
+
+    h1 { font-family:'Pacifico', cursive; font-size:60px; margin-bottom:20px; text-shadow:0 0 10px #ff007f,0 0 20px #ff00bf; opacity:0; animation:fadeIn 2s forwards; }
+    p { font-size:24px; text-shadow:0 0 8px #ff99ff; opacity:0; animation:fadeIn 3s forwards; animation-delay:1s; }
+
+    .gallery { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:30px; opacity:0; animation:fadeIn 3s forwards; animation-delay:2s; }
+    .gallery img { width:250px; border-radius:20px; transition: transform 0.3s, box-shadow 0.3s; cursor:pointer; }
+    .gallery img:hover { transform: scale(1.05); box-shadow:0 0 20px #ff007f,0 0 40px #ff00bf; }
+
+    .next-btn { margin-top:50px; padding:15px 30px; background:#ff007f; border:none; border-radius:10px; font-size:20px; cursor:pointer; color:#fff; text-shadow:0 0 5px #ff99ff; transition: transform 0.3s; }
+    .next-btn:hover { transform: scale(1.1); }
+
+    .confetti { position:fixed; width:10px; height:10px; background: #ff00bf; top:0; left:50%; opacity:0.7; animation:fall 5s linear infinite; border-radius:50%; }
+
+    @keyframes fall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(100vh) rotate(360deg); } }
+    @keyframes fadeIn { to { opacity:1; } }
+
+    /* Heart animation */
+    .heart { position:fixed; color:#ff00bf; font-size:24px; animation:float 4s linear infinite; }
+    @keyframes float { 0% { transform: translateY(0) rotate(0deg); opacity:1; } 100% { transform: translateY(-1000px) rotate(360deg); opacity:0; } }
+
+  </style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Section 1: Message -->
+<section id="section1">
+  <h1>Happy Birthday, My Love 💖</h1>
+  <p>Wishing you a magical day filled with love and happiness ✨</p>
+  <button class="next-btn" onclick="goToSection('section2')">Next ➤</button>
+</section>
+
+<!-- Section 2: Gallery -->
+<section id="section2">
+  <h1>Memorable Moments 🌸</h1>
+  <div class="gallery">
+    <img src="https://source.unsplash.com/250x250/?birthday,cake" alt="Cake" onclick="goToSection('section3')">
+    <img src="https://source.unsplash.com/250x250/?flowers,romantic" alt="Flowers" onclick="goToSection('section3')">
+    <img src="https://source.unsplash.com/250x250/?gift,present" alt="Gift" onclick="goToSection('section3')">
+  </div>
+  <button class="next-btn" onclick="goToSection('section3')">Next ➤</button>
+</section>
+
+<!-- Section 3: Surprise Section -->
+<section id="section3">
+  <h1>Surprise! 🎉</h1>
+  <p>Here’s a little love just for you 💖</p>
+  <button class="next-btn" onclick="goToSection('section1')">Back to Start ↺</button>
+</section>
+
+<script>
+  // Navigation between sections
+  function goToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+  // Floating hearts
+  setInterval(()=>{ 
+    const heart=document.createElement('div'); 
+    heart.className='heart'; 
+    heart.style.left=Math.random()*window.innerWidth+'px'; 
+    heart.style.fontSize=Math.random()*30+20+'px'; 
+    heart.textContent='💖'; 
+    document.body.appendChild(heart); 
+    setTimeout(()=>heart.remove(),4000); 
+  },500);
+
+  // Confetti effect
+  setInterval(()=>{
+    const c=document.createElement('div'); 
+    c.className='confetti'; 
+    c.style.left=Math.random()*window.innerWidth+'px';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  },200);
+</script>
+
+</body>
+</html>
